@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.6](https://github.com/maxmorhardt/workflows/compare/v1.0.5...v1.0.6) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update actions/setup-node digest to 8fccf15 ([#71](https://github.com/maxmorhardt/workflows/issues/71)) ([2eed391](https://github.com/maxmorhardt/workflows/commit/2eed39127ccf2068991fc077837b9f7d546952bb))
+* **deps:** update aws-actions/configure-aws-credentials digest to dc15517 ([#70](https://github.com/maxmorhardt/workflows/issues/70)) ([21227e6](https://github.com/maxmorhardt/workflows/commit/21227e6300b1765734ed2089b10dd0d3d7fc153a))
+* **deps:** update dependency hashicorp/terraform to v1.17.3 ([#72](https://github.com/maxmorhardt/workflows/issues/72)) ([293a8f5](https://github.com/maxmorhardt/workflows/commit/293a8f502525f5d32c3edbc9afa49aa129fbc65a))
+
 ## [1.0.5](https://github.com/maxmorhardt/workflows/compare/v1.0.4...v1.0.5) (2026-11-28)
 
 
