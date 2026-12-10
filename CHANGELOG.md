@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/maxmorhardt/workflows/compare/v1.0.6...v1.0.7) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies to v4.3.3 ([#74](https://github.com/maxmorhardt/workflows/issues/74)) ([4104594](https://github.com/maxmorhardt/workflows/commit/4104594fbae1a8157249927d1b994718f6af2d4d))
+
 ## [1.0.6](https://github.com/maxmorhardt/workflows/compare/v1.0.5...v1.0.6) (2026-12-07)
 
 
