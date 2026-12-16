@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.7](https://github.com/maxmorhardt/workflows/compare/v1.0.6...v1.0.7) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update all non-major dependencies ([#78](https://github.com/maxmorhardt/workflows/issues/78)) ([7ee0159](https://github.com/maxmorhardt/workflows/commit/7ee01592cd7da989af2a71fa310268a7d8f0d92b))
+* **deps:** update all non-major dependencies to v4.3.3 ([#74](https://github.com/maxmorhardt/workflows/issues/74)) ([4104594](https://github.com/maxmorhardt/workflows/commit/4104594fbae1a8157249927d1b994718f6af2d4d))
+* **deps:** update dependency golangci/golangci-lint to v2.16.0 ([#76](https://github.com/maxmorhardt/workflows/issues/76)) ([935cf89](https://github.com/maxmorhardt/workflows/commit/935cf89442fd0b2bc4b8a85c7168bf86b9d4b868))
+
 ## [1.0.6](https://github.com/maxmorhardt/workflows/compare/v1.0.5...v1.0.6) (2026-12-07)
 
 
