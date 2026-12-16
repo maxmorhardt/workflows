@@ -30,24 +30,35 @@
     "labels": [
       "security"
     ],
-    "semanticCommitType": "fix"
+    "semanticCommitType": "fix",
+    "automerge": true
   },
   "packageRules": [
     {
       "description": "group all non-major updates into one rolling pr per repo",
       "matchUpdateTypes": [
         "minor",
-        "patch"
+        "patch",
+        "pin",
+        "digest"
       ],
       "groupName": "all non-major dependencies"
     },
     {
-      "description": "non-major, pin, and digest updates merge themselves once required checks pass; 0.x minors can break, so they wait for review",
+      "description": "patch, pin, and digest updates merge themselves once required checks pass",
       "matchUpdateTypes": [
-        "minor",
         "patch",
         "pin",
         "digest"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
+    },
+    {
+      "description": "minors merge themselves too, except 0.x minors, which can break and wait for review",
+      "matchUpdateTypes": [
+        "minor"
       ],
       "matchCurrentVersion": "!/^v?0\\./",
       "automerge": true,
@@ -55,11 +66,60 @@
       "platformAutomerge": false
     },
     {
-      "description": "base image bumps are fixes, so release-please ships them to prod",
+      "description": "digests carry no release timestamp, so the release-age wait would hold them forever",
+      "matchUpdateTypes": [
+        "pin",
+        "digest"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "go modules and base images ship in the build, so they are fixes that release-please releases",
       "matchManagers": [
+        "gomod",
         "dockerfile"
       ],
       "semanticCommitType": "fix"
+    },
+    {
+      "description": "so are npm runtime dependencies; dev dependencies stay chores",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "runtime bumps get their own rolling pr, so a tooling bump never cuts a release",
+      "matchManagers": [
+        "gomod",
+        "dockerfile"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "runtime dependencies"
+    },
+    {
+      "description": "the npm runtime half of that group",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "runtime dependencies"
     },
     {
       "description": "keep the go directive current and move it with the golang base image in one pr",

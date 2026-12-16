@@ -4,9 +4,10 @@ Shared dependency-update preset for every maxmorhardt repo. Each repo has a two-
 
 ## What it does
 
-- **Rolling batch, no schedule**: all minor/patch updates are grouped into one rolling PR per repo that updates whenever a new update is found (no fixed day/window). Majors get individual PRs.
-- **Releases follow what changed**: runtime dependency and base-image bumps are `fix(deps):`, so release-please cuts a patch release and they reach prod; dev dependencies and tooling are `chore(deps):` (no release). Vulnerability PRs (labeled `security`) open immediately as `fix(deps):`.
-- **Supply-chain guard**: `minimumReleaseAge: 3 days` means brand-new package releases are not picked up until they have aged.
+- **Rolling batches, no schedule**: minor, patch, and digest updates are grouped into two rolling PRs per repo, `runtime dependencies` and `all non-major dependencies`, that update whenever a new update is found (no fixed day/window). Majors get individual PRs.
+- **Releases follow what changed**: Go module, base-image, and npm `dependencies` bumps are `fix(deps):`, so release-please cuts a patch release and they reach prod; dev dependencies and tooling are `chore(deps):` (no release). Vulnerability PRs (labeled `security`) open immediately as `fix(deps):`.
+- **Automerge**: patch, digest, minor (except 0.x), and vulnerability PRs merge themselves once every check passes. Majors and 0.x minors wait for review.
+- **Supply-chain guard**: `minimumReleaseAge: 3 days` means brand-new package releases are not picked up until they have aged. Digests carry no release timestamp, so they skip it.
 - **Lockfile maintenance** monthly: refreshes transitive pins.
 - **Go**: `gomodTidy` runs after every go.mod update, and the `go` directive is bumped and grouped with the `golang` base image in one `go` PR.
 - **Pinned actions**: third-party GitHub Actions are pinned to commit SHAs and kept current; `maxmorhardt/workflows` stays on `@main`.
