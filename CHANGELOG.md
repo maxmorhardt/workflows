@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.8](https://github.com/maxmorhardt/workflows/compare/v1.0.7...v1.0.8) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update googleapis/release-please-action digest to 27f1e90 ([#80](https://github.com/maxmorhardt/workflows/issues/80)) ([e9195f2](https://github.com/maxmorhardt/workflows/commit/e9195f27215e58e8cc0f9e877aa1962912427050))
+
 ## [1.0.7](https://github.com/maxmorhardt/workflows/compare/v1.0.6...v1.0.7) (2026-12-16)
 
 
