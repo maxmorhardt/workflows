@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.8](https://github.com/maxmorhardt/workflows/compare/v1.0.7...v1.0.8) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency ruff to v0.17.8 ([#82](https://github.com/maxmorhardt/workflows/issues/82)) ([c248cd9](https://github.com/maxmorhardt/workflows/commit/c248cd9243ea23dbaf646fcdf40fb2299207f288))
+* **deps:** update golangci/golangci-lint-action action to v10 ([#83](https://github.com/maxmorhardt/workflows/issues/83)) ([1d290c8](https://github.com/maxmorhardt/workflows/commit/1d290c89d21a2990e3167ef7f06dbc1213a4ce88))
+* **deps:** update googleapis/release-please-action digest to 27f1e90 ([#80](https://github.com/maxmorhardt/workflows/issues/80)) ([e9195f2](https://github.com/maxmorhardt/workflows/commit/e9195f27215e58e8cc0f9e877aa1962912427050))
+
 ## [1.0.7](https://github.com/maxmorhardt/workflows/compare/v1.0.6...v1.0.7) (2026-12-16)
 
 
