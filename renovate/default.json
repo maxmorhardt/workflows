@@ -52,8 +52,7 @@
         "digest"
       ],
       "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": false
+      "automergeType": "pr"
     },
     {
       "description": "minors merge themselves too, except 0.x minors, which can break and wait for review",
@@ -62,8 +61,7 @@
       ],
       "matchCurrentVersion": "!/^v?0\\./",
       "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": false
+      "automergeType": "pr"
     },
     {
       "description": "digests carry no release timestamp, so the release-age wait would hold them forever",
@@ -145,6 +143,14 @@
         "maxmorhardt/workflows"
       ],
       "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "0.x minors get their own pr, since one manual update turns off automerge for its whole group",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "matchCurrentVersion": "/^v?0\\./",
+      "groupName": null
     }
   ]
 }
