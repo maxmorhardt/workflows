@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.9](https://github.com/maxmorhardt/workflows/compare/v1.0.8...v1.0.9) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update amannn/action-semantic-pull-request digest to b0fd9c2 ([#84](https://github.com/maxmorhardt/workflows/issues/84)) ([a21fddf](https://github.com/maxmorhardt/workflows/commit/a21fddfbf60516df337bf0107f68fd044788f4fe))
+
 ## [1.0.8](https://github.com/maxmorhardt/workflows/compare/v1.0.7...v1.0.8) (2026-12-24)
 
 
