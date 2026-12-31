@@ -16,6 +16,7 @@
   ],
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
+  "automerge": true,
   "postUpdateOptions": [
     "gomodTidy"
   ],
@@ -30,8 +31,7 @@
     "labels": [
       "security"
     ],
-    "semanticCommitType": "fix",
-    "automerge": true
+    "semanticCommitType": "fix"
   },
   "packageRules": [
     {
@@ -45,25 +45,6 @@
       "groupName": "all non-major dependencies"
     },
     {
-      "description": "patch, pin, and digest updates merge themselves once required checks pass",
-      "matchUpdateTypes": [
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "automerge": true,
-      "automergeType": "pr"
-    },
-    {
-      "description": "minors merge themselves too, except 0.x minors, which can break and wait for review",
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "matchCurrentVersion": "!/^v?0\\./",
-      "automerge": true,
-      "automergeType": "pr"
-    },
-    {
       "description": "digests carry no release timestamp, so the release-age wait would hold them forever",
       "matchUpdateTypes": [
         "pin",
@@ -72,44 +53,18 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "go modules and base images ship in the build, so they are fixes that release-please releases",
-      "matchManagers": [
-        "gomod",
-        "dockerfile"
+      "description": "go modules, base images, and npm runtime dependencies ship in the build, so they are fixes that release-please releases",
+      "matchJsonata": [
+        "manager in ['gomod', 'dockerfile']",
+        "manager = 'npm' and depType = 'dependencies'"
       ],
       "semanticCommitType": "fix"
     },
     {
-      "description": "so are npm runtime dependencies; dev dependencies stay chores",
-      "matchManagers": [
-        "npm"
-      ],
-      "matchDepTypes": [
-        "dependencies"
-      ],
-      "semanticCommitType": "fix"
-    },
-    {
-      "description": "runtime bumps get their own rolling pr, so a tooling bump never cuts a release",
-      "matchManagers": [
-        "gomod",
-        "dockerfile"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "groupName": "runtime dependencies"
-    },
-    {
-      "description": "the npm runtime half of that group",
-      "matchManagers": [
-        "npm"
-      ],
-      "matchDepTypes": [
-        "dependencies"
+      "description": "and get their own rolling pr, so a tooling bump never cuts a release",
+      "matchJsonata": [
+        "manager in ['gomod', 'dockerfile']",
+        "manager = 'npm' and depType = 'dependencies'"
       ],
       "matchUpdateTypes": [
         "minor",
@@ -136,21 +91,10 @@
     },
     {
       "description": "our own reusable workflows are released here, so a release ships without the supply-chain wait",
-      "matchManagers": [
-        "github-actions"
-      ],
       "matchPackageNames": [
         "maxmorhardt/workflows"
       ],
       "minimumReleaseAge": "0 days"
-    },
-    {
-      "description": "0.x minors get their own pr, since one manual update turns off automerge for its whole group",
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "matchCurrentVersion": "/^v?0\\./",
-      "groupName": null
     }
   ]
 }

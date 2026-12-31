@@ -33,7 +33,7 @@
 ## Core Principles
 
 1. A release reaches every consumer on its own
-   - Renovate merges a minor or patch workflow release into every caller once checks pass, so review each change as if it were live everywhere. Adding a required input, removing or renaming an input or secret, or changing a default breaks callers (a caller passing an undeclared input fails before it runs), so it goes out as a `!` commit and a major release.
+   - Renovate merges every workflow release into every caller once checks pass, so review each change as if it were live everywhere. Adding a required input, removing or renaming an input or secret, or changing a default breaks callers (a caller passing an undeclared input fails before it runs), so it goes out as a `!` commit and a major release.
 2. Few inputs, callers updated together
    - Add an input only when callers genuinely differ; hardcode what is the same everywhere. A breaking change ships with PRs updating every caller (`maxhq`, `maxhq-private`, `gitops`) to the release that carries it.
 3. CI never holds cluster credentials
@@ -88,8 +88,8 @@ There is no local test harness. A workflow is only truly exercised when a consum
 Worth knowing because it shapes commit traffic in every repo:
 
 - Minor and patch updates batch into one rolling PR per repo as `chore(deps):`, which cuts no release.
-- Minor, patch, pin, and digest PRs merge through GitHub auto-merge once the repo's required checks pass. A repo that can't use it sets `"platformAutomerge": false`, and Renovate merges on a later run instead. Anything on a `0.x` version still waits for review, and a repo opts out with `"automerge": false` in its own `renovate.json`.
-- Majors and 0.x minors get individual PRs.
+- Every update, majors included, merges through GitHub auto-merge once the repo's required checks pass. A repo that can't use it sets `"platformAutomerge": false`, and Renovate merges on a later run instead. A repo opts out with `"automerge": false` in its own `renovate.json`.
+- Majors get individual PRs.
 - Vulnerability alerts open immediately as `fix(deps):`, so release-please cuts a patch release and the fix deploys.
 - `minimumReleaseAge: 3 days` guards against fresh-release supply-chain attacks, and actions, this repo's included, are pinned to commit SHAs so a moved tag can't change what runs. Releases of `maxmorhardt/workflows` skip the 3-day wait, since they are our own.
 - `gomodTidy` runs after every `go.mod` update.
@@ -101,7 +101,7 @@ Conventional commits, enforced on PR titles by `pr-title.yml`.
 
 - `feat`: New workflow, or a new capability on an existing one. Cuts a minor release.
 - `fix`: Corrects a broken or unsafe workflow behavior. Cuts a patch release.
-- `!` after the type (`feat!:`): breaks callers. Cuts a major release, which Renovate opens for review instead of merging.
+- `!` after the type (`feat!:`): breaks callers. Cuts a major release, which Renovate also merges into every caller once checks pass, so have the caller PRs ready.
 - `chore`: Maintenance that does not change workflow behavior. No release. Renovate's bumps here are committed as `fix(deps)` instead (this repo's `renovate.json`), so each one releases and reaches callers.
 - `ci`: Changes to this repo's own automation (`ci.yml`, `release.yml`). No release.
 - `docs`: `README.md` only. No release.
