@@ -31,8 +31,7 @@
     "labels": [
       "security"
     ],
-    "semanticCommitType": "fix",
-    "automerge": true
+    "semanticCommitType": "fix"
   },
   "packageRules": [
     {
@@ -54,44 +53,18 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "go modules and base images ship in the build, so they are fixes that release-please releases",
-      "matchManagers": [
-        "gomod",
-        "dockerfile"
+      "description": "go modules, base images, and npm runtime dependencies ship in the build, so they are fixes that release-please releases",
+      "matchJsonata": [
+        "manager in ['gomod', 'dockerfile']",
+        "manager = 'npm' and depType = 'dependencies'"
       ],
       "semanticCommitType": "fix"
     },
     {
-      "description": "so are npm runtime dependencies; dev dependencies stay chores",
-      "matchManagers": [
-        "npm"
-      ],
-      "matchDepTypes": [
-        "dependencies"
-      ],
-      "semanticCommitType": "fix"
-    },
-    {
-      "description": "runtime bumps get their own rolling pr, so a tooling bump never cuts a release",
-      "matchManagers": [
-        "gomod",
-        "dockerfile"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "groupName": "runtime dependencies"
-    },
-    {
-      "description": "the npm runtime half of that group",
-      "matchManagers": [
-        "npm"
-      ],
-      "matchDepTypes": [
-        "dependencies"
+      "description": "and get their own rolling pr, so a tooling bump never cuts a release",
+      "matchJsonata": [
+        "manager in ['gomod', 'dockerfile']",
+        "manager = 'npm' and depType = 'dependencies'"
       ],
       "matchUpdateTypes": [
         "minor",
@@ -118,23 +91,10 @@
     },
     {
       "description": "our own reusable workflows are released here, so a release ships without the supply-chain wait",
-      "matchManagers": [
-        "github-actions"
-      ],
       "matchPackageNames": [
         "maxmorhardt/workflows"
       ],
       "minimumReleaseAge": "0 days"
-    },
-    {
-      "description": "a major of ours breaks callers on purpose, so each one is migrated by hand",
-      "matchPackageNames": [
-        "maxmorhardt/workflows"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false
     }
   ]
 }
