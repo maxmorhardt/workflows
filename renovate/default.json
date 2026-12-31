@@ -16,6 +16,7 @@
   ],
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
+  "automerge": true,
   "postUpdateOptions": [
     "gomodTidy"
   ],
@@ -43,25 +44,6 @@
         "digest"
       ],
       "groupName": "all non-major dependencies"
-    },
-    {
-      "description": "patch, pin, and digest updates merge themselves once required checks pass",
-      "matchUpdateTypes": [
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "automerge": true,
-      "automergeType": "pr"
-    },
-    {
-      "description": "minors merge themselves too, except 0.x minors, which can break and wait for review",
-      "matchUpdateTypes": [
-        "minor"
-      ],
-      "matchCurrentVersion": "!/^v?0\\./",
-      "automerge": true,
-      "automergeType": "pr"
     },
     {
       "description": "digests carry no release timestamp, so the release-age wait would hold them forever",
@@ -145,12 +127,14 @@
       "minimumReleaseAge": "0 days"
     },
     {
-      "description": "0.x minors get their own pr, since one manual update turns off automerge for its whole group",
-      "matchUpdateTypes": [
-        "minor"
+      "description": "a major of ours breaks callers on purpose, so each one is migrated by hand",
+      "matchPackageNames": [
+        "maxmorhardt/workflows"
       ],
-      "matchCurrentVersion": "/^v?0\\./",
-      "groupName": null
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     }
   ]
 }
